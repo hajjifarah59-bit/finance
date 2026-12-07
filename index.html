@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compte d'épargne · Intérêts simples</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="carte">
+    <header>
+      <div class="icone">🐷</div>
+      <h1>Mon compte d'épargne</h1>
+      <p class="sous-titre">Calculez vos intérêts simples</p>
+    </header>
+
+    <form id="formulaire" novalidate>
+      <label for="nom">Nom du client</label>
+      <input type="text" id="nom" placeholder="Ex : Sarra Ben Ali">
+
+      <label for="capital">Capital déposé (DT)</label>
+      <input type="number" id="capital" placeholder="Ex : 5000" min="0" step="any">
+
+      <label for="taux">Taux d'intérêt annuel (%)</label>
+      <input type="number" id="taux" placeholder="Ex : 6" min="0" step="any">
+
+      <label for="duree">Durée du placement</label>
+      <div class="ligne">
+        <input type="number" id="duree" placeholder="Ex : 3" min="0" step="any">
+        <select id="unite">
+          <option value="annees">Années</option>
+          <option value="mois">Mois</option>
+        </select>
+      </div>
+
+      <p id="erreur" class="erreur" role="alert"></p>
+      <button type="submit">Calculer mes intérêts</button>
+    </form>
+
+    <section id="resultat" class="resultat cache">
+      <div class="boites">
+        <div class="boite rose">
+          <span>Intérêts gagnés</span>
+          <strong id="interets"></strong>
+        </div>
+        <div class="boite vert">
+          <span>Capital final</span>
+          <strong id="total"></strong>
+        </div>
+      </div>
+
+      <p class="formule" id="formule"></p>
+
+      <div class="tableau-wrap">
+        <table>
+          <thead>
+            <tr><th>Période</th><th>Intérêts de la période</th><th>Intérêts cumulés</th><th>Solde</th></tr>
+          </thead>
+          <tbody id="corps"></tbody>
+        </table>
+      </div>
+
+      <div class="merci" id="merci"></div>
+    </section>
+
+    <footer>
+      <p>💖 Merci d'avoir choisi notre compte d'épargne. Votre confiance est notre plus belle récompense !</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
